@@ -141,12 +141,14 @@ class Aggregate[TModel: GraylogModel, TResult: BaseModel]:
                 model, or its attribute name is already used by a group or metric.
 
         Examples:
-            grouped = (
-                aggregate(PaymentLog)
-                .to(DeploymentStats)
-                .group_by(PaymentLog.service, limit=100)
-                .group_by(PaymentLog.environment, limit=10)
-            )
+            .. code-block:: python
+
+                grouped = (
+                    aggregate(PaymentLog)
+                    .to(DeploymentStats)
+                    .group_by(PaymentLog.service, limit=100)
+                    .group_by(PaymentLog.environment, limit=10)
+                )
         """
         check_column(self._source.model, column)
         if type(limit) is not int:
@@ -172,10 +174,12 @@ class Aggregate[TModel: GraylogModel, TResult: BaseModel]:
                 from an unrelated model.
 
         Examples:
-            stmt = grouped.metrics(
-                requests=func.count(),
-                avg_duration=func.avg(PaymentLog.duration),
-            )
+            .. code-block:: python
+
+                stmt = grouped.metrics(
+                    requests=func.count(),
+                    avg_duration=func.avg(PaymentLog.duration),
+                )
         """
         names = self._names()
         for name, metric in metrics.items():
@@ -246,12 +250,14 @@ def aggregate[TModel: GraylogModel](model: type[TModel]) -> _Source[TModel]:
         TypeError: The supplied class does not inherit from GraylogModel.
 
     Examples:
-        stmt = (
-            aggregate(PaymentLog)
-            .to(ServiceStats)
-            .group_by(PaymentLog.service, limit=100)
-            .metrics(requests=func.count(), avg_duration=func.avg(PaymentLog.duration))
-        )
-        rows = await client.aggregate(stmt)
+        .. code-block:: python
+
+            stmt = (
+                aggregate(PaymentLog)
+                .to(ServiceStats)
+                .group_by(PaymentLog.service, limit=100)
+                .metrics(requests=func.count(), avg_duration=func.avg(PaymentLog.duration))
+            )
+            rows = await client.aggregate(stmt)
     """
     return _Source(select(model))

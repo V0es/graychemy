@@ -60,6 +60,18 @@ uv run --locked --with coverage coverage report -m
 uv run --locked --with coverage coverage xml -o coverage.xml
 ```
 
+## API documentation
+
+Build the Sphinx reference from the public API docstrings with:
+
+```sh
+uv run --locked --group docs sphinx-build -b html -W docs docs/_build/html
+```
+
+The documentation workflow checks this build on pull requests targeting
+`master`. A push to `master` publishes the same HTML to GitHub Pages once
+Pages is configured to use GitHub Actions as its source.
+
 ## Graylog integration
 
 Run the short pre-push check directly with pytest:

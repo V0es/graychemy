@@ -361,4 +361,5 @@ returns `[]`.
 
 ## Project
 
-[Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[API documentation](https://v0es.github.io/graychemy/) · [Changelog](CHANGELOG.md) ·
+[Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
