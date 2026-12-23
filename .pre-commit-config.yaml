@@ -1,0 +1,42 @@
+default_install_hook_types: [pre-commit, pre-push]
+default_stages: [pre-commit]
+repos:
+  - repo: local
+    hooks:
+      - id: lock
+        name: Verify uv.lock
+        language: system
+        entry: uv lock --check
+        pass_filenames: false
+        always_run: true
+      - id: ruff
+        name: Ruff lint
+        language: system
+        entry: uv run --locked ruff check .
+        pass_filenames: false
+        always_run: true
+      - id: format
+        name: Ruff formatting
+        language: system
+        entry: uv run --locked ruff format --check .
+        pass_filenames: false
+        always_run: true
+      - id: pyright
+        name: Strict Pyright
+        language: system
+        entry: uv run --locked pyright
+        pass_filenames: false
+        always_run: true
+      - id: pytest
+        name: Offline tests
+        language: system
+        entry: uv run --locked pytest -q tests/unit tests/typing
+        pass_filenames: false
+        always_run: true
+      - id: graylog
+        name: Graylog integration (four probes)
+        language: system
+        entry: uv run --locked pytest --compose -q --tb=short tests/integration/test_compiler.py
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true

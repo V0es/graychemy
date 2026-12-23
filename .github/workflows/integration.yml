@@ -1,0 +1,55 @@
+name: Graylog integration
+on:
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
+permissions:
+  contents: read
+jobs:
+  compose:
+    name: Graylog ${{ matrix.graylog }} / MongoDB ${{ matrix.mongo }} / OpenSearch ${{ matrix.opensearch }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - graylog: "7.0.16"
+            mongo: "7"
+            opensearch: "2.19.3"
+          - graylog: "7.1.13"
+            mongo: "7"
+            opensearch: "2.19.3"
+          - graylog: "7.2.3"
+            mongo: "7"
+            opensearch: "2.19.3"
+          - graylog: "7.2"
+            mongo: "8.3"
+            opensearch: "3.7.0"
+          # Graylog publishes minor tags instead of latest.
+          - graylog: "7.2"
+            mongo: latest
+            opensearch: latest
+            experimental: true
+    continue-on-error: ${{ matrix.experimental == true }}
+    env:
+      UV_PYTHON: "3.14"
+      TEST_GRAYLOG_TAG: ${{ matrix.graylog }}
+      TEST_MONGO_TAG: ${{ matrix.mongo }}
+      TEST_OPENSEARCH_TAG: ${{ matrix.opensearch }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.17"
+      - run: uv python install "$UV_PYTHON"
+      - run: sudo sysctl -w vm.max_map_count=262144
+      - run: uv sync --locked
+      - name: Test the installed wheel on Graylog 7.2.3
+        if: matrix.graylog == '7.2.3'
+        run: |
+          uv build --wheel
+          uv pip install --no-deps --reinstall dist/*.whl
+      - run: uv run --no-sync pytest --compose -v --tb=short tests/integration
