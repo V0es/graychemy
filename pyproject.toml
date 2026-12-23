@@ -45,7 +45,7 @@ dev = [
 [tool.pyright]
 pythonVersion = "3.14"
 typeCheckingMode = "strict"
-include = ["src", "tests", "examples", "conftest.py"]
+include = ["src", "tests", "examples"]
 venvPath = "."
 venv = ".venv"
 
