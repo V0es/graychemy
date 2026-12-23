@@ -16,3 +16,6 @@ wheels/
 # Env files
 .env
 
+# Local coverage reports
+/.coverage
+/coverage.xml
