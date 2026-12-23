@@ -6,7 +6,7 @@ license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Max Elnikov", email = "elnikow.max@gmail.com" }]
 maintainers = [{ name = "Max Elnikov", email = "elnikow.max@gmail.com" }]
-keywords = ["graylog", "asyncio", "pydantic", "logs", "log-search", "streaming", "aggregation"]
+keywords = ["graylog", "graylog-api", "python", "httpx", "typed", "api-wrapper", "asyncio", "pydantic", "logs", "log-search", "streaming", "aggregation"]
 classifiers = [
     "Framework :: AsyncIO",
     "Framework :: Pydantic :: 2",
