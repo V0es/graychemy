@@ -24,10 +24,10 @@ Graychemy 0.1 supports Python 3.12–3.15 and targets Graylog Open 7.2.x.
 The search, export and aggregation behavior below was verified on Graylog Open
 7.2.3. Compatibility with earlier Graylog branches is not guaranteed.
 
-From your application directory, install a local checkout with uv.
+From your application directory, install Graychemy with uv.
 
 ```sh
-uv add /path/to/graychemy
+uv add graychemy
 ```
 
 If you already have the wheel, run `uv add ./graychemy-0.1.0-py3-none-any.whl`.
