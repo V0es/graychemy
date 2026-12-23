@@ -41,6 +41,9 @@ dev = [
     "pytest-docker>=3.2.6",
     "ruff>=0.17.8",
 ]
+docs = [
+    "sphinx>=8,<10",
+]
 
 [tool.pyright]
 pythonVersion = "3.14"

@@ -19,3 +19,4 @@ wheels/
 # Local coverage reports
 /.coverage
 /coverage.xml
+/docs/_build/
