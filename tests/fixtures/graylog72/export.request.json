@@ -1,0 +1,21 @@
+{
+  "query_string": {
+    "type": "elasticsearch",
+    "query_string": "seed_run:stage0probe01"
+  },
+  "fields_in_order": [
+    "sequence",
+    "timestamp",
+    "http_status",
+    "note",
+    "optional"
+  ],
+  "timerange": {
+    "type": "absolute",
+    "from": "2026-12-22T00:00:00.000Z",
+    "to": "2026-12-23T00:00:00.000Z"
+  },
+  "streams": [],
+  "limit": 2,
+  "chunk_size": 100
+}

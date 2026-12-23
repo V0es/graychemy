@@ -1,0 +1,21 @@
+{
+  "schema": [
+    {"column_type":"grouping","type":"string","field":"service","name":"grouping: service"},
+    {"column_type":"grouping","type":"string","field":"environment","name":"grouping: environment"},
+    {"column_type":"metric","type":"numeric","function":"count","name":"metric: count()"},
+    {"column_type":"metric","type":"numeric","function":"sum","field":"duration_ms","name":"metric: sum(duration_ms)"},
+    {"column_type":"metric","type":"numeric","function":"avg","field":"duration_ms","name":"metric: avg(duration_ms)"},
+    {"column_type":"metric","type":"numeric","function":"min","field":"duration_ms","name":"metric: min(duration_ms)"},
+    {"column_type":"metric","type":"numeric","function":"max","field":"duration_ms","name":"metric: max(duration_ms)"}
+  ],
+  "datarows": [
+    ["a","x",2,0.0,0.0,"-","-"],
+    ["a","y",1,0.0,0.0,"-","-"],
+    ["b","x",1,4.0,4.0,4.0,4.0],
+    ["b","y",1,1.0,1.0,1.0,1.0],
+    ["b","(Empty Value)",1,7.0,7.0,7.0,7.0],
+    ["c","x",1,2.0,2.0,2.0,2.0],
+    ["c","y",1,5.0,5.0,5.0,5.0]
+  ],
+  "metadata":{"effective_timerange":{"from":"2026-12-23T07:24:16.006Z","to":"2026-12-23T07:34:16.006Z","type":"absolute"}}
+}

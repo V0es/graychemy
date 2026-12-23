@@ -1,0 +1,39 @@
+services:
+  mongodb:
+    image: mongo:${TEST_MONGO_TAG:-7}
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand({ping: 1})"]
+      interval: 5s
+      retries: 30
+
+  opensearch:
+    image: opensearchproject/opensearch:${TEST_OPENSEARCH_TAG:-2.19.3}
+    environment:
+      discovery.type: single-node
+      action.auto_create_index: "false"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      DISABLE_SECURITY_PLUGIN: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:9200/_cluster/health?wait_for_status=yellow"]
+      interval: 5s
+      retries: 40
+
+  graylog:
+    image: graylog/graylog:${TEST_GRAYLOG_TAG:-7.2.3}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      opensearch:
+        condition: service_healthy
+    environment:
+      GRAYLOG_PASSWORD_SECRET: ${TEST_SECRET:?Run pytest --compose}
+      GRAYLOG_ROOT_PASSWORD_SHA2: ${TEST_HASH:?Run pytest --compose}
+      GRAYLOG_HTTP_BIND_ADDRESS: "0.0.0.0:9000"
+      GRAYLOG_HTTP_EXTERNAL_URI: "http://graylog:9000/"
+      GRAYLOG_MONGODB_URI: "mongodb://mongodb:27017/graylog"
+      GRAYLOG_ELASTICSEARCH_HOSTS: "http://opensearch:9200"
+      GRAYLOG_SERVER_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "127.0.0.1::9000"
+      - "127.0.0.1::12201"

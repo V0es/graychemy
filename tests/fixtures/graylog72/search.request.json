@@ -1,0 +1,18 @@
+{
+  "query": "seed_run:stage0probe01",
+  "fields": [
+    "sequence",
+    "timestamp",
+    "http_status",
+    "note",
+    "optional"
+  ],
+  "timerange": {
+    "type": "absolute",
+    "from": "2026-12-22T00:00:00.000Z",
+    "to": "2026-12-23T00:00:00.000Z"
+  },
+  "size": 2,
+  "sort": "sequence",
+  "sort_order": "asc"
+}

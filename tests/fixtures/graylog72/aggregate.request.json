@@ -1,0 +1,13 @@
+{
+  "query": "*",
+  "streams": [],
+  "timerange": {"type": "relative", "range": 600},
+  "group_by": [{"field": "service", "limit": 10}, {"field": "environment", "limit": 10}],
+  "metrics": [
+    {"function": "count"},
+    {"function": "sum", "field": "duration_ms"},
+    {"function": "avg", "field": "duration_ms"},
+    {"function": "min", "field": "duration_ms"},
+    {"function": "max", "field": "duration_ms"}
+  ]
+}

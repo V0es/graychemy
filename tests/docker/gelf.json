@@ -1,0 +1,14 @@
+{
+  "title": "Graychemy tests",
+  "type": "org.graylog2.inputs.gelf.http.GELFHttpInput",
+  "global": true,
+  "configuration": {
+    "bind_address": "0.0.0.0",
+    "port": 12201,
+    "recv_buffer_size": 1048576,
+    "number_worker_threads": 2,
+    "enable_cors": false,
+    "tls_enable": false,
+    "decompress_size_limit": 8388608
+  }
+}
