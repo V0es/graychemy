@@ -1,5 +1,6 @@
 """Check release contents without extracting archives."""
 
+import gzip
 import tarfile
 import tomllib
 import zipfile
@@ -21,11 +22,22 @@ def check() -> None:
             raise ValueError(f"Unexpected wheel contents: {actual ^ expected}")
     with tarfile.open(f"dist/{name}.tar.gz") as archive:
         expected = {f"{name}/src/{file}" for file in files} | {
-            f"{name}/{file}" for file in ("PKG-INFO", "LICENSE", "README.md", "pyproject.toml")
+            f"{name}/{file}"
+            for file in (
+                "PKG-INFO",
+                "LICENSE",
+                "README.md",
+                "pyproject.toml",
+                "pyproject.toml.orig",
+            )
         }
         actual = {entry.name for entry in archive if not entry.isdir()}
         if actual != expected:
             raise ValueError(f"Unexpected sdist contents: {actual ^ expected}")
+    with gzip.open(f"dist/{name}.tar.gz", "rb") as archive:
+        header = archive.read(512)
+        if header[257:265] != b"ustar\x0000" or header[156:157] != b"x":
+            raise ValueError("Source distribution must use pax tar headers")
     print(f"{name} wheel and sdist verified")
 
 
