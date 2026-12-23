@@ -49,16 +49,15 @@ To check another version locally, use a separate environment so the default
 
 ## Test coverage
 
-The README badge is a snapshot of statement coverage for the offline suite.
-Run the following commands from the repository root and update the badge
-text and URL with the rounded `TOTAL` percentage before release.
+The README badge displays offline statement coverage on `master`. After quick
+checks pass on a push to that branch, GitHub Actions measures the unit and
+typing suites on Python 3.14 and uploads the XML report to Codecov using OIDC.
+To inspect the same coverage locally, run:
 
 ```sh
-mkdir -p .pytest_cache
-export COVERAGE_FILE=.pytest_cache/.coverage
-uv run --locked --with coverage python -m coverage run --source=graychemy -m pytest tests/unit tests/typing
-uv run --locked --with coverage python -m coverage report
-unset COVERAGE_FILE
+uv run --locked --with coverage coverage run --source=graychemy -m pytest -q tests/unit tests/typing
+uv run --locked --with coverage coverage report -m
+uv run --locked --with coverage coverage xml -o coverage.xml
 ```
 
 ## Graylog integration

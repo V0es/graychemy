@@ -81,3 +81,31 @@ jobs:
           uv pip check
       - run: .venv/bin/python -I tests/packaging/smoke.py
       - run: .venv/bin/python -m pytest -q tests/unit
+
+  coverage:
+    name: Publish offline coverage
+    needs: quick
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      UV_PYTHON: "3.14"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with:
+          version: "0.11.17"
+      - name: Measure offline coverage
+        run: |
+          uv run --locked --with coverage coverage run --source=graychemy -m pytest -q tests/unit tests/typing
+          uv run --locked --with coverage coverage xml -o coverage.xml
+      - name: Upload coverage report
+        uses: codecov/codecov-action@v5
+        with:
+          use_oidc: true
+          files: coverage.xml
+          disable_search: true
+          fail_ci_if_error: true

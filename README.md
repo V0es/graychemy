@@ -3,7 +3,7 @@
 ![Python 3.12–3.15](https://img.shields.io/badge/Python-3.12%E2%80%933.15-3776AB?logo=python&logoColor=white)
 ![Graylog Open 7.2.x](https://img.shields.io/badge/Graylog_Open-7.2.x-FF6000)
 [![Pydantic 2](https://img.shields.io/badge/Pydantic-2-E92063?logo=pydantic&logoColor=white)](#models)
-[![Offline test coverage 96%](https://img.shields.io/badge/offline_coverage-96%25-22863A)](CONTRIBUTING.md#test-coverage)
+[![Offline test coverage](https://codecov.io/gh/V0es/graychemy/branch/master/graph/badge.svg)](https://app.codecov.io/gh/V0es/graychemy)
 [![MIT license](https://img.shields.io/badge/license-MIT-555555)](LICENSE)
 
 **Search Graylog with typed Python expressions and stream results as Pydantic models.**
