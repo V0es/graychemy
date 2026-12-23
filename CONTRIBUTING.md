@@ -144,8 +144,8 @@ a search token. The full Docker run is independent of this optional check.
 
 1. Confirm the project author and repository URL in `pyproject.toml`.
    Check the version and date the release entry in `CHANGELOG.md`.
-2. Check [test coverage](#test-coverage). Run both Git hooks. Review both GitHub Actions
-   workflows on the release commit.
+2. Check [test coverage](#test-coverage). Run both Git hooks. Review the GitHub
+   Actions checks on the release commit.
 3. Build the release and inspect both packages.
 
    ```sh
@@ -153,8 +153,12 @@ a search token. The full Docker run is independent of this optional check.
    uv run --locked python tests/packaging/check_dist.py
    ```
 
-4. After release approval, tag the verified commit with `git tag -a v0.1.0 -m "Graychemy 0.1.0"`
-   and push the tag to the intended remote. Publish only the checked files
-   with `uv publish dist/graychemy-0.1.0.tar.gz dist/graychemy-0.1.0-py3-none-any.whl`.
-   Supply publishing credentials through the release environment. No workflow
-   publishes packages automatically.
+4. Configure the PyPI Trusted Publisher for owner `V0es`, repository
+   `graychemy`, workflow `release.yml` and GitHub environment `pypi`. For the
+   first release, register a pending publisher on PyPI. Create the matching
+   GitHub environment and restrict it to version tags.
+5. Tag the verified commit with `git tag -a v0.1.0 -m "Graychemy 0.1.0"` and
+   push the tag. The release workflow checks that the tag matches the package
+   version and points to a commit on `master`. It runs offline checks, builds
+   and verifies wheel and sdist, publishes them to PyPI through OIDC, and
+   attaches those same files to a GitHub Release.

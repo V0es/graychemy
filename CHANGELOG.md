@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 — Unreleased
+## 0.1.0 — 2026-12-23
 
 - Define typed Graylog messages using Pydantic models, mapped fields and aliases.
 - Build immutable searches with filters, streams, time ranges, sorting and limits.
